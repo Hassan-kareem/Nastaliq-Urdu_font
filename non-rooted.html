@@ -1,597 +1,398 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Non-Rooted Nastaliq Urdu Guide - Custom Urdu Fonts for Android</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Non-Rooted Guide - Nastaliq Urdu Font</title>
+  <meta name="description" content="Install Jameel Noori Nastaliq Urdu fonts on non-rooted Android phones (Samsung, Xiaomi, OnePlus, Vivo, Oppo) using zFont 3.">
+  <meta name="author" content="Hassan Karim">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07070a">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://hassan-kareem.github.io/Nastaliq-Urdu_font/non-rooted.html">
 
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Official guide to install premium Nastaliq Urdu fonts on non-rooted Android devices (Samsung OneUI, Xiaomi MIUI/HyperOS, OnePlus, Vivo, Oppo) using zFont.">
-    <meta name="keywords" content="Nastaliq Urdu Non-Rooted, Jameel Noori Nastaliq No Root, Android Urdu Font zFont, Custom Font Android No Root, Samsung Urdu Nastaliq, Xiaomi Urdu Font">
-    <meta name="author" content="Hassan Karim">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://hassan-kareem.github.io/Nastaliq-Urdu_font/non-rooted.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07070a;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-bg-hover: rgba(255, 255, 255, 0.08);
+      --glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, transparent 60%);
+      --btn-glass: rgba(255, 255, 255, 0.085);
+      --btn-glass-hover: rgba(212, 175, 55, 0.17);
+      --text: #f4f3ef;
+      --muted: #a9a8b2;
+      --subtle: #8b8a94;
+      --accent: #d4af37;
+      --accent-hover: #e4c55b;
+      --accent-on: #09090c;
+      --radius: 22px;
+      --pill: 999px;
+      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.085);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    <!-- Stylesheets & Libraries -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    <style>
-        :root {
-            --bg: #050508;
-            --bg-accent: #0b0b13;
-            --accent: #00f0ff;
-            --accent-rgb: 0, 240, 255;
-            --accent-glow: rgba(0, 240, 255, 0.15);
-            --danger: #ff4a4a;
-            --success: #3ef08b;
-            --text-primary: #f8f9fa;
-            --text-secondary: #9ea2b6;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.08);
-        }
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+    body {
+      position: relative;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text-primary);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(20, 20, 35, 0.7) 0%, transparent 45%),
-                radial-gradient(circle at 90% 80%, rgba(15, 15, 30, 0.8) 0%, transparent 50%);
-            background-attachment: fixed;
-        }
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        /* Scroll Progress Bar */
-        #scroll-progress {
-            position: fixed;
-            top: 0; left: 0; width: 0%; height: 3px;
-            background: linear-gradient(to right, #00f0ff, #a7f7ff);
-            z-index: 9999;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
-        }
+    body::before {
+      width: min(74vw, 720px);
+      height: min(74vw, 720px);
+      top: -22vh;
+      left: -14vw;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.06) 44%, transparent 72%);
+      filter: blur(76px);
+    }
 
-        /* Glowing background blobs */
-        .glowing-blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            z-index: -1;
-            opacity: 0.85;
-            pointer-events: none;
-        }
+    body::after {
+      width: min(70vw, 680px);
+      height: min(70vw, 680px);
+      right: -16vw;
+      bottom: -22vh;
+      background: radial-gradient(circle, rgba(205, 175, 92, 0.16) 0%, rgba(255, 255, 255, 0.05) 44%, transparent 74%);
+      filter: blur(84px);
+    }
 
-        .blob-1 {
-            top: -100px;
-            left: 20%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(0, 240, 255, 0.22) 0%, rgba(0, 240, 255, 0.04) 50%, transparent 100%);
-        }
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-on);
+    }
 
-        .blob-2 {
-            bottom: 100px;
-            right: 10%;
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(140, 80, 255, 0.15) 0%, rgba(140, 80, 255, 0.02) 50%, transparent 100%);
-        }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            padding: 0 24px;
-        }
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      margin-inline: auto;
+      padding:
+        max(clamp(18px, 3vw, 28px), env(safe-area-inset-top))
+        max(clamp(16px, 4.5vw, 32px), env(safe-area-inset-right))
+        max(clamp(32px, 5vw, 56px), env(safe-area-inset-bottom))
+        max(clamp(16px, 4.5vw, 32px), env(safe-area-inset-left));
+    }
 
-        /* Nav Header */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 30px 0;
-            border-bottom: 1px solid var(--glass-border);
-        }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: clamp(28px, 5vw, 48px);
+    }
 
-        .logo {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
+    .topbar a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 180ms var(--ease);
+    }
 
-        .logo span {
-            color: var(--accent);
-            font-family: "Noto Nastaliq Urdu", serif;
-            font-size: 24px;
-            line-height: 1;
-        }
+    .topbar a.brand {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
 
-        .logo-back {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s;
-        }
+    .topbar a:hover {
+      color: var(--accent);
+    }
 
-        .logo-back:hover {
-            color: #fff;
-        }
+    .hero {
+      padding-block: clamp(12px, 3vw, 28px) clamp(24px, 4vw, 38px);
+      max-width: 680px;
+    }
 
-        /* Hero */
-        .hero {
-            text-align: center;
-            padding: 100px 0 60px;
-        }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
 
-        .hero p.tagline {
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            margin-bottom: 16px;
-        }
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.35vw, 1.05rem);
+      max-width: 60ch;
+    }
 
-        .hero h1 {
-            font-size: clamp(36px, 6vw, 64px);
-            font-weight: 800;
-            letter-spacing: -1.5px;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.75) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .section {
+      margin-top: clamp(24px, 4vw, 36px);
+    }
 
-        .hero h1 span {
-            background: linear-gradient(135deg, #a7f7ff 0%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .section-head {
+      margin-bottom: 16px;
+    }
 
-        .hero p.desc {
-            max-width: 600px;
-            margin: auto;
-            color: var(--text-secondary);
-            font-size: 15px;
-        }
+    .section-head h2 {
+      font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
 
-        /* Premium Frosted Glass Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 40px;
-            margin-bottom: 30px;
-            box-shadow: 
-                0 20px 50px rgba(0, 0, 0, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.15),
-                inset 1px 0 0 rgba(255, 255, 255, 0.08);
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
+    .card {
+      background-color: var(--glass-bg);
+      background-image: var(--glass-sheen);
+      border: none;
+      border-radius: var(--radius);
+      padding: clamp(22px, 3.2vw, 30px);
+      backdrop-filter: blur(28px) saturate(155%);
+      -webkit-backdrop-filter: blur(28px) saturate(155%);
+      box-shadow: var(--shadow-glass);
+    }
 
-        .glass-card:hover {
-            border-color: rgba(0, 240, 255, 0.45);
-            transform: translateY(-4px);
-            box-shadow: 
-                0 30px 60px rgba(0, 0, 0, 0.6),
-                0 0 20px rgba(0, 240, 255, 0.08),
-                inset 0 1px 1px rgba(255, 255, 255, 0.2);
-        }
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
 
-        .section-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
 
-        .section-title span {
-            color: var(--accent);
-        }
+    .card p a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
-        /* Interactive Phone Mockup with Font rendering */
-        .preview-showcase {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-            margin: 40px 0 80px;
-        }
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: #f3dc84;
+    }
 
-        .mockup-container {
-            display: flex;
-            justify-content: center;
-        }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
 
-        /* Interactive Mobile Frame */
-        .phone-frame {
-            width: 300px;
-            height: 600px;
-            background: #0d0d18;
-            border-radius: 40px;
-            border: 11px solid #1a1a2b;
-            box-shadow: 
-                0 0 0 3px rgba(255, 255, 255, 0.05),
-                0 40px 80px rgba(0, 0, 0, 0.8);
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--pill);
+      border: none;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      background: var(--btn-glass);
+      color: var(--text);
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
+    }
 
-        .phone-notch {
-            width: 100px;
-            height: 22px;
-            background: #1a1a2b;
-            border-bottom-left-radius: 14px;
-            border-bottom-right-radius: 14px;
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-        }
+    a.btn:hover {
+      background: var(--btn-glass-hover);
+      color: #f3dc84;
+    }
 
-        /* Mock Chat App Header */
-        .chat-header {
-            background: #141424;
-            padding: 30px 16px 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    a.btn:active {
+      transform: scale(0.97);
+    }
 
-        .avatar {
-            width: 32px;
-            height: 32px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: #000;
-            font-size: 13px;
-        }
+    a.btn.primary {
+      background: var(--accent);
+      color: var(--accent-on);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.18);
+    }
 
-        .chat-title-group {
-            display: flex;
-            flex-direction: column;
-        }
+    a.btn.primary:hover {
+      background: var(--accent-hover);
+      color: var(--accent-on);
+    }
 
-        .chat-name {
-            font-size: 12px;
-            font-weight: 600;
-            color: #fff;
-        }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(14px, 2.2vw, 20px);
+    }
 
-        .chat-status {
-            font-size: 9px;
-            color: var(--success);
-        }
+    @media (min-width: 720px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
 
-        .chat-messages {
-            flex: 1;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            overflow-y: auto;
-            background-image: radial-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 0);
-            background-size: 16px 16px;
-        }
+    .step-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
 
-        .msg-bubble {
-            max-width: 85%;
-            padding: 10px 12px;
-            border-radius: 16px;
-            font-size: 13px;
-            line-height: 1.8;
-            font-family: "Noto Nastaliq Urdu", serif;
-            direction: rtl;
-            text-align: right;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-        }
+    footer {
+      margin-top: clamp(36px, 6vw, 56px);
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.86rem;
+    }
 
-        .msg-incoming {
-            background: #1e1e30;
-            color: #fff;
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-        }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 10px;
+      margin-top: 6px;
+    }
 
-        .msg-outgoing {
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(0, 240, 255, 0.25));
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            color: #d1f7ff;
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
-        }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 8px;
+      transition: color 180ms var(--ease);
+    }
 
-        /* Buttons & Grid */
-        .download-box {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin: 20px 0;
-        }
+    footer a:hover {
+      color: var(--accent);
+    }
 
-        .btn {
-            padding: 14px 20px;
-            border-radius: 14px;
-            font-size: 13px;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: all 0.25s ease;
-            border: none;
-            cursor: pointer;
-        }
+    @media (max-width: 480px) {
+      .btn-row {
+        flex-direction: column;
+      }
 
-        .btn-cyan {
-            background: linear-gradient(135deg, #a7f7ff 0%, var(--accent) 100%);
-            color: #050508;
-            box-shadow: 0 8px 16px rgba(0, 240, 255, 0.15);
-        }
-
-        .btn-cyan:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(0, 240, 255, 0.3);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--glass-border);
-            color: var(--text-primary);
-        }
-
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.03);
-            border-color: rgba(255, 255, 255, 0.15);
-            transform: translateY(-2px);
-        }
-
-        /* Guide list */
-        .guide-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-top: 24px;
-        }
-
-        .step-item {
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid var(--glass-border);
-            padding: 30px;
-            border-radius: 20px;
-            position: relative;
-        }
-
-        .step-num {
-            font-size: 36px;
-            font-weight: 800;
-            color: rgba(0, 240, 255, 0.15);
-            position: absolute;
-            top: 15px;
-            right: 20px;
-        }
-
-        .step-item h4 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: #fff;
-        }
-
-        .step-item p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        .step-item a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        footer {
-            text-align: center;
-            padding: 80px 0 40px;
-            border-top: 1px solid var(--glass-border);
-            margin-top: 80px;
-            color: var(--text-secondary);
-            font-size: 13px;
-        }
-
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        @media (max-width: 768px) {
-            .preview-showcase {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            .hero {
-                padding: 60px 0 30px;
-            }
-        }
-    </style>
+      a.btn {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <nav class="topbar" aria-label="Primary">
+      <a href="index.html" class="brand">Nastaliq Urdu</a>
+      <a href="index.html">Back to main page</a>
+    </nav>
 
-    <div id="scroll-progress"></div>
-    <div class="glowing-blob blob-1"></div>
-    <div class="glowing-blob blob-2"></div>
+    <header class="hero">
+      <h1>Non-Rooted Setup Guide</h1>
+      <p>
+        Install Jameel Noori Nastaliq Regular or Kasheeda on Samsung (OneUI), Xiaomi (MIUI/HyperOS), OnePlus (OxygenOS), Vivo, or Oppo phones using zFont 3.
+      </p>
+    </header>
 
-    <div class="container">
-        <!-- Navigation -->
-        <nav class="navbar">
-            <a href="index.html" class="logo-back">
-                <i class="fa-solid fa-arrow-left"></i> back to main site
-            </a>
-            <a href="#" class="logo">
-                <span>ن</span> Non-Rooted Guide
-            </a>
-        </nav>
+    <main>
+      <section class="section" aria-labelledby="download-heading">
+        <div class="card">
+          <h3 id="download-heading">Download Font Packages</h3>
+          <p>Download one of the zip packages below and extract it with your file manager to get the <code>.ttf</code> font file.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/v1-Regular/JameelNoori-Regular.zip" target="_blank" rel="noopener noreferrer">Jameel Noori Regular</a>
+            <a class="btn" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/v1-Kasheeda/JameelNoori-Kasheeda.zip" target="_blank" rel="noopener noreferrer">Jameel Noori Kasheeda</a>
+          </div>
+        </div>
+      </section>
 
-        <!-- Hero Section -->
-        <header class="hero">
-            <p class="tagline">No Root required</p>
-            <h1>Setup <span>Nastaliq</span> On Any Android</h1>
-            <p class="desc">
-                Follow this guide to install Jameel Noori Nastaliq Regular and Kasheeda fonts on your non-rooted Samsung (OneUI), Xiaomi (MIUI/HyperOS), OnePlus (OxygenOS), Vivo, or Oppo device using the custom zFont 3 application.
-            </p>
-        </header>
+      <section class="section" aria-labelledby="steps-heading">
+        <div class="section-head">
+          <h2 id="steps-heading">Steps</h2>
+        </div>
 
-        <!-- Showcase & Preview -->
-        <section class="preview-showcase">
-            <div data-aos="fade-right">
-                <h2 class="section-title"><span>No-Root</span> Rendering</h2>
-                <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 15px;">
-                    Even without root permissions, you can swap your system emoji/font configurations and enjoy beautiful calligraphy on your device. The mock screen displays the font rendered under a non-rooted environment.
-                </p>
-                <div class="glass-card" style="padding: 30px; font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; text-align: right; line-height: 2.2; font-size: 20px; border-right: 4px solid var(--accent);">
-                    یہ خوبصورت نستعلیق رسم الخط اب بغیر روٹ کے بھی حاصل کیا جا سکتا ہے۔ نیچے دیئے گئے اقدامات پر عمل کریں اور اپنے اینڈرائیڈ فون کو سجائیں۔
-                </div>
-            </div>
+        <div class="steps-grid">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3>Extract the TTF</h3>
+            <p>Unzip the downloaded Regular or Kasheeda package to find the <code>.ttf</code> font file.</p>
+          </article>
 
-            <div class="mockup-container" data-aos="fade-left">
-                <div class="phone-frame">
-                    <div class="phone-notch"></div>
-                    <div class="chat-header">
-                        <div class="avatar">ن</div>
-                        <div class="chat-title-group">
-                            <span class="chat-name">No-Root Preview</span>
-                            <span class="chat-status">آن لائن</span>
-                        </div>
-                    </div>
-                    <div class="chat-messages">
-                        <div class="msg-bubble msg-incoming">
-                            السلام علیکم! کیا یہ بغیر روٹ کے ممکن ہے؟
-                        </div>
-                        <div class="msg-bubble msg-outgoing">
-                            وعلیکم السلام! جی بالکل، میں نے زیڈ فونٹ (zFont) کے ذریعے اسے انسٹال کیا ہے اور یہ زبردست چل رہا ہے۔
-                        </div>
-                        <div class="msg-bubble msg-incoming">
-                            بہت ہی عمدہ! میں بھی ابھی ٹرائی کرتا ہوں۔
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3>Install zFont 3</h3>
+            <p>Get <a href="https://play.google.com/store/apps/details?id=com.htetznaing.zfont2" target="_blank" rel="noopener noreferrer">zFont 3 from Google Play</a>.</p>
+          </article>
 
-        <!-- Download Section -->
-        <section data-aos="fade-up" style="margin-bottom: 60px;">
-            <div class="glass-card">
-                <h3 class="section-title">📦 Download Font Packages</h3>
-                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">
-                    Download the custom zip file containing the Jameel Noori Nastaleeq TTF assets. After downloading, extract the zip to get the .ttf file for installation.
-                </p>
-                <div class="download-box">
-                    <a href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/v1-Regular/JameelNoori-Regular.zip" class="btn btn-cyan">
-                        <i class="fa-solid fa-download"></i> Jameel Noori Regular
-                    </a>
-                    <a href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/v1-Kasheeda/JameelNoori-Kasheeda.zip" class="btn btn-outline">
-                        <i class="fa-solid fa-download"></i> Jameel Noori Kasheeda
-                    </a>
-                </div>
-            </div>
-        </section>
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3>Apply the Font</h3>
+            <p>Open zFont 3, open the Local tab, tap the + folder icon, select the extracted <code>.ttf</code> file, and follow the instructions for your phone brand.</p>
+          </article>
+        </div>
+      </section>
 
-        <!-- Setup Instructions -->
-        <section id="guide" data-aos="fade-up" style="margin-bottom: 60px;">
-            <h2 class="section-title">🛠️ Step-by-Step <span>Installation Guide</span></h2>
-            <div class="guide-steps">
-                <div class="step-item">
-                    <span class="step-num">01</span>
-                    <h4>Extract Font File</h4>
-                    <p>Download the Regular or Kasheeda font package from the links above. Unzip/extract the package using your file manager to find the <strong>.ttf</strong> font file.</p>
-                </div>
-                <div class="step-item">
-                    <span class="step-num">02</span>
-                    <h4>Get zFont 3 App</h4>
-                    <p>Download and install the <a href="https://play.google.com/store/apps/details?id=com.htetznaing.zfont2" target="_blank">zFont 3 Tool App</a> from the Google Play Store on your device.</p>
-                </div>
-                <div class="step-item">
-                    <span class="step-num">03</span>
-                    <h4>Apply custom font</h4>
-                    <p>Open zFont 3, go to the Local tab, click the "+" folder icon, select your extracted <strong>.ttf</strong> file, and follow the screen instructions for your specific brand to apply the theme.</p>
-                </div>
-            </div>
-            <div class="glass-card" style="margin-top: 30px; background: rgba(0, 240, 255, 0.02); border-color: rgba(0, 240, 255, 0.15);">
-                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">
-                    💡 <strong>Pro Tip:</strong> Custom font applications vary slightly between Samsung (OneUI), Xiaomi (MIUI/HyperOS), and OnePlus (OxygenOS). If you're stuck, search YouTube for <strong>"How to install custom ttf font using zFont 3 on [Your Device Brand Name]"</strong> for a visual step-by-step walkthrough.
-                </p>
-            </div>
-        </section>
+      <section class="section" aria-label="Tip">
+        <div class="card">
+          <p>
+            Exact steps differ slightly on Samsung, Xiaomi, OnePlus, Vivo, and Oppo. If you get stuck, search YouTube for: "How to install custom ttf font using zFont 3 on [your phone brand]".
+          </p>
+        </div>
+      </section>
+    </main>
 
-        <!-- Footer -->
-        <footer>
-            <div style="margin-bottom: 24px;">
-                <a href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font" target="_blank"><i class="fa-brands fa-github" style="font-size: 20px;"></i></a>
-                <a href="https://t.me/HassansTechInsights" target="_blank" style="margin-left: 20px;"><i class="fa-brands fa-telegram" style="font-size: 20px;"></i></a>
-            </div>
-            <p>Created by <a href="https://github.com/Hassan-kareem" target="_blank" style="font-weight: 700;">Hassan Karim</a></p>
-            <p style="margin-top: 8px; font-size: 11px; opacity: 0.4; letter-spacing: 2px;">ELEGANCE • TRADITION • TECHNOLOGY</p>
-        </footer>
-    </div>
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-
-    <script>
-        AOS.init({ duration: 1000, once: true });
-
-        // Scroll Indicator
-        window.onscroll = function() {
-            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            let scrolled = (winScroll / height) * 100;
-            document.getElementById("scroll-progress").style.width = scrolled + "%";
-        };
-
-        // Initialize Tilt
-        VanillaTilt.init(document.querySelectorAll(".glass-card, .phone-frame"), {
-            max: 3,
-            speed: 400,
-            glare: true,
-            "max-glare": 0.1,
-        });
-    </script>
+    <footer>
+      <p>© 2026 Hassan Kareem</p>
+      <div class="footer-links">
+        <a href="index.html">Main Page</a>
+        <a href="https://hassan-kareem.github.io/">Home</a>
+        <a href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://t.me/HassansTechInsights" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
