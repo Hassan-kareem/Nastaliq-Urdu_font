@@ -1,204 +1,1277 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Nastaliq Urdu Font for Android</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nastaliq Urdu Font for Android</title>
+  <meta name="description" content="Install Nastaliq Urdu fonts on Non-Rooted (zFont 3) and Rooted (Magisk / KernelSU) Android 7 to 17 phones. Jameel Noori, Noto Nastaliq Urdu, and Mehr Nastaliq with troubleshooting and crash recovery.">
+  <meta name="author" content="Hassan Karim">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f7f4">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://hassan-kareem.github.io/Nastaliq-Urdu_font/">
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nastaliq Urdu Font for Android">
+  <meta property="og:description" content="Non-Rooted (zFont 3) and Rooted (Magisk / KernelSU) Nastaliq Urdu fonts for Android 7 to 17.">
+  <meta property="og:url" content="https://hassan-kareem.github.io/Nastaliq-Urdu_font/">
+  <meta property="og:site_name" content="Nastaliq Urdu">
+  <meta property="og:image" content="https://hassan-kareem.github.io/Nastaliq-Urdu_font/Images/Banner2.png">
 
-<style>
-:root{
-    --bg:#0b0b10;
-    --card:#16161c;
-    --text:#f1f1f1;
-    --muted:#a0a0a0;
-    --accent:#d4af37;
-}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nastaliq Urdu Font for Android">
+  <meta name="twitter:description" content="Non-Rooted (zFont 3) and Rooted (Magisk / KernelSU) Nastaliq Urdu fonts for Android 7 to 17.">
+  <meta name="twitter:image" content="https://hassan-kareem.github.io/Nastaliq-Urdu_font/Images/Banner2.png">
 
-*{margin:0;padding:0;box-sizing:border-box}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Nastaliq Urdu Font Module",
+    "operatingSystem": "Android",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Hassan Karim", "url": "https://github.com/Hassan-kareem" },
+    "downloadUrl": "https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases",
+    "description": "Non-rooted and Magisk/KernelSU Nastaliq Urdu font packages for Android devices.",
+    "softwareVersion": "5.2"
+  }
+  </script>
 
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:system-ui,sans-serif;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-.container{
-    max-width:1000px;
-    margin:auto;
-    padding:30px 18px;
-}
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f7f4;
+      --ink: #0f241f;
+      --muted: #3d544d;
+      --subtle: #4d635c;
 
-header h1{
-    font-size:30px;
-}
+      --emerald: #0d6251;
+      --emerald-deep: #094b3e;
+      --emerald-soft: #e1f3ee;
+      --emerald-banner: linear-gradient(132deg, #083d32 0%, #0d6251 52%, #155c55 100%);
 
-header p{
-    color:var(--muted);
-    margin-top:6px;
-}
+      --gold: #8a5e06;
+      --gold-soft: #faf0d7;
+      --gold-text: #7f5605;
+      --gold-light: #f3d783;
 
-section{
-    margin-top:30px;
-}
+      --teal-soft: #e3f0f5;
+      --teal-text: #155263;
+      --sage-soft: #e6f2e8;
+      --sage-text: #1e5a33;
 
-h2{
-    color:var(--accent);
-    margin-bottom:12px;
-}
+      --warn-bg: rgba(254, 240, 232, 0.9);
+      --warn-heading: #9e2f1e;
+      --warn-body: #4a332d;
+      --warn-pill: #f9d9cb;
 
-.card{
-    background:var(--card);
-    padding:20px;
-    border-radius:14px;
-}
+      --glass: rgba(255, 255, 255, 0.76);
+      --glass-hover: rgba(255, 255, 255, 0.94);
+      --glass-btn: rgba(13, 98, 81, 0.085);
+      --glass-btn-hover: rgba(13, 98, 81, 0.15);
+      --line: rgba(15, 36, 31, 0.09);
 
-.urdu{
-    font-family:"Noto Nastaliq Urdu", serif;
-    direction:rtl;
-    text-align:right;
-    font-size:18px;
-    line-height:2.2;
-}
+      --terminal: #0e2420;
+      --terminal-code: #f4d57c;
+      --terminal-label: #b6cdc6;
 
-.buttons{
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-top:14px;
-}
+      --radius: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --pill: 999px;
 
-a.btn{
-    text-decoration:none;
-    padding:10px 18px;
-    border-radius:22px;
-    border:1px solid var(--accent);
-    color:var(--accent);
-    font-size:14px;
-}
+      --shadow-glass: 0 18px 44px -14px rgba(11, 56, 46, 0.12), 0 3px 12px rgba(11, 56, 46, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --shadow-glass-hover: 0 24px 52px -14px rgba(11, 56, 46, 0.18), 0 6px 18px rgba(11, 56, 46, 0.07), inset 0 1px 0 rgba(255, 255, 255, 1);
+      --shadow-banner: 0 28px 60px -16px rgba(8, 52, 42, 0.36), inset 0 1px 0 rgba(255, 240, 196, 0.26);
+      --shadow-btn: 0 10px 24px -6px rgba(13, 98, 81, 0.34);
 
-a.btn.primary{
-    background:var(--accent);
-    color:#000;
-}
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-pre{
-    background:#0f0f14;
-    padding:14px;
-    border-radius:10px;
-    overflow-x:auto;
-    font-size:13px;
-}
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-img{
-    max-width:100%;
-    border-radius:12px;
-    margin-top:10px;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
 
-footer{
-    text-align:center;
-    margin-top:40px;
-    color:#666;
-    font-size:13px;
-}
-</style>
+    body {
+      position: relative;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    .bg-wash {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 58% at 8% 4%, rgba(16, 134, 106, 0.22) 0%, rgba(16, 134, 106, 0.05) 48%, transparent 74%),
+        radial-gradient(ellipse 62% 52% at 94% 12%, rgba(218, 165, 48, 0.23) 0%, rgba(218, 165, 48, 0.05) 46%, transparent 74%),
+        radial-gradient(ellipse 56% 52% at 14% 72%, rgba(36, 148, 136, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 64% 56% at 88% 88%, rgba(212, 148, 56, 0.17) 0%, transparent 72%);
+    }
+
+    ::selection { background: var(--emerald); color: #fff; }
+    :focus-visible { outline: 2.5px solid var(--emerald); outline-offset: 3px; }
+    a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin-inline: auto;
+      padding-inline: max(clamp(16px, 4.5vw, 32px), env(safe-area-inset-left)) max(clamp(16px, 4.5vw, 32px), env(safe-area-inset-right));
+    }
+
+    main {
+      padding-top: max(clamp(20px, 4vw, 38px), env(safe-area-inset-top));
+      padding-bottom: clamp(40px, 6vw, 68px);
+    }
+
+    /* Calligraphic Gulzar Banner (perfect 1-line desktop / 2-line mobile) */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: var(--emerald-banner);
+      border-radius: var(--radius);
+      padding: clamp(28px, 5vw, 48px) clamp(16px, 4vw, 44px);
+      box-shadow: var(--shadow-banner);
+      text-align: center;
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      top: -170px;
+      right: -100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 215, 131, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      bottom: -150px;
+      left: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(132, 224, 198, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .banner-urdu {
+      position: relative;
+      z-index: 1;
+      font-family: 'Gulzar', serif;
+      font-weight: 400;
+      direction: rtl;
+      font-size: clamp(1.3rem, 3.6vw, 2.38rem);
+      line-height: 2.15;
+      color: #fdfaf2;
+      margin-bottom: 6px;
+    }
+
+    .banner-quote {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(0.78rem, 1.45vw, 1.08rem);
+      font-weight: 500;
+      color: var(--gold-light);
+      line-height: 1.5;
+    }
+
+    /* Keep poetic halves intact so Urdu never breaks between "نہ" and "کہ" */
+    .phrase {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 760px) {
+      .banner-urdu .phrase,
+      .banner-quote .phrase {
+        display: block;
+      }
+    }
+
+    /* Hero Intro */
+    .hero-intro {
+      text-align: center;
+      max-width: 740px;
+      margin: clamp(26px, 4vw, 38px) auto 0;
+    }
+
+    .hero-intro h1 {
+      font-size: clamp(2rem, 4.8vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+
+    .hero-intro p {
+      color: var(--muted);
+      font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+      max-width: 58ch;
+      margin-inline: auto;
+      text-wrap: pretty;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn-row.left { justify-content: flex-start; }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: clamp(24px, 4vw, 34px);
+    }
+
+    @media (min-width: 680px) {
+      .stats-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .stat-card {
+      background: var(--glass);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: var(--shadow-glass);
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--emerald-deep);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: clamp(32px, 5.5vw, 52px);
+      scroll-margin-top: 22px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+      padding-inline: 2px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 66ch;
+    }
+
+    /* Choose Path (Non-Rooted prioritized first) */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .choice-card {
+      background: var(--glass);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 26px);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: var(--shadow-glass);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 220ms var(--ease), background-color 220ms var(--ease), box-shadow 220ms var(--ease);
+    }
+
+    .choice-card:hover {
+      background: var(--glass-hover);
+      box-shadow: var(--shadow-glass-hover);
+      transform: translateY(-2px);
+    }
+
+    .choice-card.featured {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(251, 243, 219, 0.88) 100%);
+      box-shadow: 0 20px 46px -14px rgba(138, 94, 6, 0.16), 0 3px 12px rgba(11, 56, 46, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .choice-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .choice-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .choice-card p { color: var(--muted); font-size: 0.92rem; }
+    .choice-link { margin-top: 6px; font-size: 0.88rem; font-weight: 700; color: var(--emerald); }
+    .choice-card.featured .choice-link { color: var(--gold-text); }
+
+    /* Glass Cards */
+    .card {
+      background: var(--glass);
+      border: none;
+      border-radius: var(--radius);
+      padding: clamp(22px, 3vw, 28px);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-direction: column;
+      transition: transform 220ms var(--ease), background-color 220ms var(--ease), box-shadow 220ms var(--ease);
+    }
+
+    .card:hover {
+      background: var(--glass-hover);
+      box-shadow: var(--shadow-glass-hover);
+      transform: translateY(-2px);
+    }
+
+    .card.static:hover {
+      transform: none;
+      background: var(--glass);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .card h3 { font-size: 1.16rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; line-height: 1.62; text-wrap: pretty; }
+
+    .card code:not(.cmd-code),
+    .nonroot-panel code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: #0b4f41;
+      background: var(--emerald-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Non-Rooted Spotlight Panel */
+    .nonroot-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 246, 241, 0.86) 52%, rgba(252, 244, 219, 0.88) 100%);
+      border-radius: var(--radius);
+      padding: clamp(24px, 3.6vw, 34px);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow: 0 22px 52px -14px rgba(11, 56, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .nonroot-panel h3 { font-size: 1.24rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 6px; }
+    .nonroot-panel p { color: var(--muted); font-size: 0.94rem; max-width: 68ch; }
+    .inline-link { color: var(--emerald); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+    .brand-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .brand-chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 5px 12px;
+      border-radius: var(--pill);
+      box-shadow: 0 2px 8px rgba(11, 56, 46, 0.06);
+    }
+
+    .reassure {
+      font-size: 0.9rem;
+      color: var(--emerald-deep);
+      background: rgba(225, 243, 238, 0.78);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+    }
+
+
+    /* Safety Notice */
+    .warn-card {
+      background: var(--warn-bg);
+      border-radius: var(--radius);
+      padding: clamp(22px, 3.2vw, 28px);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: 0 18px 44px -14px rgba(158, 47, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .warn-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+
+    .warn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--warn-pill);
+      color: var(--warn-heading);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .warn-card h2 { font-size: clamp(1.08rem, 1.9vw, 1.25rem); font-weight: 700; color: var(--warn-heading); line-height: 1.25; }
+    .warn-card p { color: var(--warn-body); font-size: 0.94rem; max-width: 76ch; }
+    .warn-card p + p { margin-top: 8px; font-weight: 500; }
+
+    /* Rooted Variants 2x2 */
+    .variants-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(14px, 2.2vw, 20px);
+    }
+
+    @media (min-width: 680px) {
+      .variants-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge { font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: var(--pill); white-space: nowrap; }
+    .badge.noto { background: var(--emerald-soft); color: #0b5344; }
+    .badge.kasheeda { background: var(--gold-soft); color: var(--gold-text); }
+    .badge.regular { background: var(--teal-soft); color: var(--teal-text); }
+    .badge.mehr { background: var(--sage-soft); color: var(--sage-text); }
+    .badge.noroot { background: linear-gradient(135deg, var(--gold-soft), var(--emerald-soft)); color: #0b4f41; }
+
+    .version { font-size: 0.82rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .btn-stack { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 20px; }
+    .btn-inline { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .section-note { margin-top: 14px; font-size: 0.9rem; color: var(--muted); padding-inline: 4px; }
+
+    /* Quick Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 18px;
+      border-radius: var(--radius);
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: var(--shadow-glass);
+      padding: 6px 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    th { font-weight: 700; color: var(--ink); font-size: 0.84rem; }
+    td { color: var(--muted); }
+    td:first-child { font-weight: 600; color: var(--ink); }
+
+    /* Steps Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .step-mini {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: 0 8px 20px -12px rgba(11, 56, 46, 0.1);
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald-soft) 0%, var(--gold-soft) 100%);
+      color: var(--emerald-deep);
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .step-mini h4 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .step-mini p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+    /* Help & Recovery */
+    .help-grid, .method-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 740px) {
+      .help-grid, .method-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .method-box {
+      background: rgba(255, 255, 255, 0.62);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .method-box h4 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .method-box p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Terminal Rows */
+    .cmd-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+    .cmd-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px 14px;
+      background: var(--terminal);
+      border-radius: var(--radius-sm);
+      padding: 12px 12px 12px 16px;
+      box-shadow: 0 8px 20px -10px rgba(9, 36, 30, 0.35);
+    }
+
+    .cmd-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .cmd-label { font-size: 0.78rem; font-weight: 500; color: var(--terminal-label); }
+    .cmd-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--terminal-code);
+      overflow-wrap: anywhere;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 82px;
+      padding: 0 14px;
+      border-radius: var(--pill);
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f4f7f5;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    .copy-btn:hover { background: rgba(244, 213, 124, 0.24); color: #fde8a4; }
+    .copy-btn.is-copied { background: #1c856f; color: #ffffff; }
+    .copy-status { font-size: 0.88rem; font-weight: 600; color: var(--emerald); min-height: 1.3em; margin-top: 10px; }
+
+    /* Buttons */
+    a.btn, button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--pill);
+      border: none;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      background: var(--glass-btn);
+      color: var(--ink);
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    a.btn:hover, button.btn:hover { background: var(--glass-btn-hover); color: var(--emerald-deep); }
+    a.btn:active, button.btn:active { transform: scale(0.97); }
+    a.btn.primary { background: var(--emerald); color: #ffffff; box-shadow: var(--shadow-btn); }
+    a.btn.primary:hover { background: var(--emerald-deep); color: #ffffff; }
+    a.btn.gold { background: linear-gradient(135deg, #b88212 0%, #9b6b08 100%); color: #ffffff; box-shadow: 0 10px 22px -6px rgba(155, 107, 8, 0.36); }
+    a.btn.gold:hover { background: linear-gradient(135deg, #9b6b08 0%, #7f5605 100%); color: #ffffff; }
+    a.btn.soft-light { background: rgba(255, 255, 255, 0.8); color: var(--ink); box-shadow: 0 6px 16px -4px rgba(11, 56, 46, 0.1); }
+    a.btn.soft-light:hover { background: #ffffff; color: var(--emerald-deep); }
+    a.btn.warn-btn { background: var(--warn-heading); color: #ffffff; }
+    a.btn.warn-btn:hover { background: #802416; color: #ffffff; }
+
+    /* Floating back-to-top button (appears after scrolling) */
+    .top-btn {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--emerald);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -6px rgba(9, 75, 62, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .top-btn.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .top-btn:hover { background: var(--emerald-deep); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 max(34px, env(safe-area-inset-bottom));
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.88rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px 10px;
+      margin-top: 6px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 10px;
+      transition: color 180ms var(--ease);
+    }
+
+    footer a:hover { color: var(--emerald); }
+
+    @media (max-width: 520px) {
+      .hero-intro .btn-row,
+      .warn-card .btn-row,
+      .btn-inline {
+        flex-direction: column;
+      }
+
+      .hero-intro .btn-row a.btn,
+      .warn-card .btn-row a.btn,
+      .btn-inline a.btn {
+        width: 100%;
+      }
+
+      .cmd-row { grid-template-columns: 1fr; }
+      .copy-btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      .card:hover, .choice-card:hover { transform: none; }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="bg-wash" aria-hidden="true"></div>
 
-<div class="container">
+  <main class="container" id="top">
+    <!-- Hero Calligraphic Banner (No top navbar!) -->
+    <section class="hero-banner" aria-label="Nastaliq Urdu quote banner">
+      <p class="banner-urdu" lang="ur" dir="rtl">
+        <span class="phrase">اردو کی خوبصورتی نستعلیق میں ہے،</span>
+        <span class="phrase">نہ کہ نسخ میں۔</span>
+      </p>
+      <p class="banner-quote">
+        <span class="phrase">The essence of Urdu resides in Nastaliq script,</span>
+        <span class="phrase">not in Naskh.</span>
+      </p>
+    </section>
 
-<header>
-    <h1>Nastaliq Urdu Font</h1>
-    <p>Android Font Module • Tested on Android 7–15</p>
-</header>
+    <!-- Title & Primary Actions (Non-Rooted given prominent first billing) -->
+    <div class="hero-intro">
+      <h1>Nastaliq Urdu Font for Android</h1>
+      <p>
+        Bring clear Nastaliq Urdu reading to your phone, with or without root. Supports Android 7 to 17 across Samsung OneUI, Xiaomi HyperOS, OnePlus OxygenOS, Vivo, Oppo, and AOSP-based ROMs.
+      </p>
+      <div class="btn-row">
+        <a href="#non-rooted" class="btn gold">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="2" width="10" height="20" rx="2"/>
+            <path d="M11 18h2"/>
+          </svg>
+          Non-Rooted Setup
+        </a>
+        <a href="#rooted" class="btn primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+          </svg>
+          Rooted Modules
+        </a>
+        <a href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font" target="_blank" rel="noopener noreferrer" class="btn soft-light">GitHub</a>
+      </div>
+    </div>
 
-<section>
-<div class="card urdu">
-نستعلیق اردو فونٹ اینڈرائیڈ صارفین کے لیے تیار کیا گیا ہے
-جو روایتی خوشخطی کو جدید موبائل نظام میں لے آتا ہے۔
-یہ فونٹ OneUI، OxygenOS اور تمام AOSP ROMs پر کام کرتا ہے۔
-</div>
-</section>
+    <!-- Real GitHub Stats -->
+    <section class="stats-strip" aria-label="Project stats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-downloads">20,333+</div>
+        <div class="stat-label">Release downloads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-stars">26</div>
+        <div class="stat-label">GitHub stars</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">7 – 17</div>
+        <div class="stat-label">Android versions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">v5.2 / v3.3</div>
+        <div class="stat-label">Latest releases</div>
+      </div>
+    </section>
 
-<section>
-<h2>Video Guide</h2>
-<div class="card">
-<a class="btn primary" href="https://youtu.be/2xI-Kagl1yI?t=46" target="_blank">
-Watch Setup Video
-</a>
-</div>
-</section>
+    <!-- Choose Your Phone (Non-Rooted first for everyday users) -->
+    <section class="section" aria-label="Choose your installation method">
+      <div class="choice-grid">
+        <a href="#non-rooted" class="choice-card featured">
+          <div class="choice-top">
+            <h3>Non-Rooted Phone</h3>
+            <span class="badge noroot">Most Users · No Root</span>
+          </div>
+          <p>Install Jameel Noori Regular or Kasheeda using zFont 3 on Samsung, Xiaomi, OnePlus, Vivo, or Oppo. Zero root and zero bootloop risk.</p>
+          <span class="choice-link">Go to Non-Rooted guide</span>
+        </a>
+        <a href="#rooted" class="choice-card">
+          <div class="choice-top">
+            <h3>Rooted Phone</h3>
+            <span class="badge noto">Magisk / KernelSU</span>
+          </div>
+          <p>Flash system-wide modules for Noto Nastaliq, Jameel Noori (Kasheeda &amp; Regular), and Mehr Nastaliq across Android 7 to 17.</p>
+          <span class="choice-link">Go to Rooted downloads</span>
+        </a>
+      </div>
+    </section>
 
-<section>
-<h2>Important (Non-Rooted Devices)</h2>
-<div class="card">
-<p>
-If you want to use this font on a <strong>Non-Rooted device</strong>,
-use the alternative module below:
-</p>
-<div class="buttons">
-<a class="btn" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/tree/Non-Rooted" target="_blank">
-Non-Rooted Guide
-</a>
-</div>
-</div>
-</section>
 
-<section>
-<h2>Downloads</h2>
-<div class="card">
-<div class="buttons">
-<a class="btn primary" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases" target="_blank">
-All Releases
-</a>
-<a class="btn" href="https://t.me/HassansTechInsights" target="_blank">
-Telegram Channel
-</a>
-<a class="btn" href="https://xdaforums.com/t/module-font-nastaliq-urdu-font.4645787/" target="_blank">
-XDA Thread
-</a>
-</div>
-</div>
-</section>
+    <!-- Non-Rooted Guide (Primary spotlight right before Rooted) -->
+    <section class="section" id="non-rooted" aria-labelledby="nonroot-heading">
+      <div class="section-head">
+        <h2 id="nonroot-heading">Non-Rooted Setup (Recommended for Most Phones)</h2>
+        <p>No unlocked bootloader, no Magisk, and no root access needed. Works with zFont 3 on major Android brands.</p>
+      </div>
 
-<section>
-<h2>Android Usage Example</h2>
-<div class="card">
-<pre>
-&lt;TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:fontFamily="@font/nastaliq_urdu"
-    android:text="یہ اردو متن ہے"/&gt;
-</pre>
-<p style="color:var(--muted);margin-top:8px">
-This example shows how to apply the Nastaliq font in Android layouts.
-</p>
-</div>
-</section>
+      <div class="nonroot-panel">
+        <div>
+          <div class="badge-row">
+            <span class="badge noroot">No Root Needed</span>
+            <span class="version">zFont 3</span>
+          </div>
+          <h3>Download TTF Packages</h3>
+          <p>Download your preferred Jameel Noori package below, then extract it with your file manager to get the <code>.ttf</code> file.</p>
+          <div class="brand-chips" aria-label="Supported non-rooted brands">
+            <span class="brand-chip">Samsung OneUI</span>
+            <span class="brand-chip">Xiaomi HyperOS / MIUI</span>
+            <span class="brand-chip">OnePlus OxygenOS</span>
+            <span class="brand-chip">Vivo</span>
+            <span class="brand-chip">Oppo</span>
+          </div>
+          <div class="btn-inline">
+            <a class="btn primary" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/v1-Regular/JameelNoori-Regular.zip" target="_blank" rel="noopener noreferrer">Jameel Noori Regular ZIP</a>
+            <a class="btn gold" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/v1-Kasheeda/JameelNoori-Kasheeda.zip" target="_blank" rel="noopener noreferrer">Jameel Noori Kasheeda ZIP</a>
+            <a class="btn soft-light" href="https://play.google.com/store/apps/details?id=com.htetznaing.zfont2" target="_blank" rel="noopener noreferrer">Get zFont 3 on Play Store</a>
+          </div>
+        </div>
 
-<section>
-<h2>Screenshots</h2>
-<div class="card">
-<img src="Images/Banner2.png" alt="">
-</div>
-</section>
+        <div class="steps-grid">
+          <div class="step-mini">
+            <div class="step-badge">1</div>
+            <h4>Extract the TTF</h4>
+            <p>Unzip the downloaded Regular or Kasheeda archive in your file manager to find the <code>.ttf</code> font file.</p>
+          </div>
+          <div class="step-mini">
+            <div class="step-badge">2</div>
+            <h4>Open zFont 3</h4>
+            <p>Install <a class="inline-link" href="https://play.google.com/store/apps/details?id=com.htetznaing.zfont2" target="_blank" rel="noopener noreferrer">zFont 3</a>, open the Local tab, and tap the + folder icon.</p>
+          </div>
+          <div class="step-mini">
+            <div class="step-badge">3</div>
+            <h4>Apply the Font</h4>
+            <p>Select your extracted <code>.ttf</code> file and follow the on-screen steps for your phone brand.</p>
+          </div>
+        </div>
 
-<section>
-<h2>Credits</h2>
-<div class="card">
-<p>Hassan Kareem</p>
-</div>
-</section>
+        <p class="reassure">
+          Safe for everyday users: zFont 3 works through your phone's theme/font engine, so it does not require root or modify system partitions. If a step differs on your ROM, search YouTube for "install custom ttf font using zFont 3 on [your phone brand]".
+        </p>
+      </div>
+    </section>
 
-<footer>
-© 2025 Hassan Kareem • Nastaliq Urdu Font
-</footer>
+    <!-- Rooted Safety Notice -->
+    <section class="section" aria-labelledby="safety-heading">
+      <div class="warn-card">
+        <div class="warn-head">
+          <span class="warn-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m10.29 3.86-8.48 14.7A2 2 0 0 0 3.53 21h16.94a2 2 0 0 0 1.72-2.44l-8.48-14.7a2 2 0 0 0-3.42 0Z"/>
+              <path d="M12 9v4M12 17h.01"/>
+            </svg>
+          </span>
+          <h2 id="safety-heading">Rooted Users: Do not set Urdu as Language #1</h2>
+        </div>
+        <p>
+          Setting Urdu as the primary system language causes a black screen or SystemUI crash on Android 15, 16, and 17 because the OS tries to draw numbers, clock, battery, and UI text using Nastaliq.
+        </p>
+        <p>
+          Keep English or your default language at #1 and place Urdu at #2 or lower. All Urdu text in WhatsApp, Chrome, and social apps will still render in Nastaliq.
+        </p>
+        <div class="btn-row left">
+          <a href="#troubleshoot" class="btn warn-btn">Emergency Recovery</a>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <!-- Rooted Modules -->
+    <section class="section" id="rooted" aria-labelledby="rooted-heading">
+      <div class="section-head">
+        <h2 id="rooted-heading">Rooted Font Modules (Magisk / KernelSU)</h2>
+        <p>Pick your preferred script and flash the ZIP inside Magisk Manager or KernelSU.</p>
+      </div>
 
+      <div class="variants-grid">
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge noto">Recommended</span>
+            <span class="version">v3.3</span>
+          </div>
+          <h3>Noto Nastaliq Urdu</h3>
+          <p>Google's Nastaliq Urdu font. Lightweight and dependable across Android versions.</p>
+          <div class="btn-stack">
+            <a class="btn primary" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/NotoNastaliq-v3.3/NotoNastaliqUrdu-v3.3.zip" target="_blank" rel="noopener noreferrer">Download Main</a>
+            <a class="btn" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/NotoNastaliq-v3.3/NotoNastaliqUrdu-alt-v3.3.zip" target="_blank" rel="noopener noreferrer">Download Alt (Naskh Swap)</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge kasheeda">Kasheeda Bold</span>
+            <span class="version">v5.2</span>
+          </div>
+          <h3>Noori Kasheeda</h3>
+          <p>Jameel Noori Nastaleeq using elongated Kasheeda strokes for bold text.</p>
+          <div class="btn-stack">
+            <a class="btn gold" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/Noori-Kasheeda-v5.2/Nastaliq-Urdu_Kasheeda-v5.2.zip" target="_blank" rel="noopener noreferrer">Download Kasheeda</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge regular">Standard Bold</span>
+            <span class="version">v5.2</span>
+          </div>
+          <h3>Noori Regular</h3>
+          <p>Standard Jameel Noori Nastaleeq using regular bold weight for everyday reading.</p>
+          <div class="btn-stack">
+            <a class="btn primary" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/Noori-Regular-v5.2/Nastaliq-Urdu_Regular-v5.2.zip" target="_blank" rel="noopener noreferrer">Download Regular</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge mehr">Compact</span>
+            <span class="version">v3.3</span>
+          </div>
+          <h3>Mehr Nastaliq Urdu</h3>
+          <p>Compact, fast-rendering Nastaliq script suited for smaller displays.</p>
+          <div class="btn-stack">
+            <a class="btn primary" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/MehrNastaliq-v3.3/Mehr_Nastaliq-Urdu-v3.3.zip" target="_blank" rel="noopener noreferrer">Download Main</a>
+            <a class="btn" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/MehrNastaliq-v3.3/Mehr_Nastaliq-alt-v3.3.zip" target="_blank" rel="noopener noreferrer">Download Alt (Naskh Swap)</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Font variant comparison">
+        <table>
+          <thead>
+            <tr>
+              <th>Variant</th>
+              <th>Version</th>
+              <th>Bold Style</th>
+              <th>Alt Build (Naskh Swap)</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Noto Nastaliq Urdu</td>
+              <td>v3.3</td>
+              <td>Standard</td>
+              <td>Available</td>
+              <td>Broad compatibility &amp; crisp UI</td>
+            </tr>
+            <tr>
+              <td>Noori Kasheeda</td>
+              <td>v5.2</td>
+              <td>Kasheeda</td>
+              <td>No</td>
+              <td>Classic calligraphic bold look</td>
+            </tr>
+            <tr>
+              <td>Noori Regular</td>
+              <td>v5.2</td>
+              <td>Regular Bold</td>
+              <td>No</td>
+              <td>Balanced everyday reading</td>
+            </tr>
+            <tr>
+              <td>Mehr Nastaliq Urdu</td>
+              <td>v3.3</td>
+              <td>Standard</td>
+              <td>Available</td>
+              <td>Compact screens &amp; fast rendering</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="section-note">
+        Pick the Alt (Naskh Swap) build for Noto or Mehr if your ROM does not support multiple system languages.
+      </p>
+    </section>
+
+    <!-- Rooted Install Steps -->
+    <section class="section" id="install" aria-labelledby="install-heading">
+      <div class="section-head">
+        <h2 id="install-heading">Rooted Install Steps</h2>
+        <p>Three quick steps after downloading a module ZIP.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="card static">
+          <div class="step-badge">1</div>
+          <h3>Flash the Module</h3>
+          <p>Install the downloaded ZIP in Magisk Manager or KernelSU.</p>
+        </article>
+        <article class="card static">
+          <div class="step-badge">2</div>
+          <h3>Add Urdu as #2</h3>
+          <p>Open Settings, Languages and input, Languages. Add Urdu and drag it below your primary language.</p>
+        </article>
+        <article class="card static">
+          <div class="step-badge">3</div>
+          <h3>Reboot</h3>
+          <p>Restart once. Urdu text in WhatsApp, Chrome, and social apps will switch to Nastaliq.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Troubleshooting & Emergency Recovery -->
+    <section class="section" id="troubleshoot" aria-labelledby="help-heading">
+      <div class="section-head">
+        <h2 id="help-heading">Troubleshooting &amp; Crash Recovery</h2>
+        <p>Cache fixes, logcat commands, and recovery steps if Urdu was accidentally set as Language #1.</p>
+      </div>
+
+      <div class="help-grid">
+        <article class="card static">
+          <h3>Common Crash Causes</h3>
+          <p>
+            <strong>App Cache:</strong> If WhatsApp or Instagram crashes right after installing, open <code>Settings &gt; Apps &gt; [App] &gt; Storage</code> and tap Clear Cache (do not tap Clear Data).
+          </p>
+          <p style="margin-top: 10px;">
+            <strong>Android 15+ XML Bug:</strong> Older releases had extra spaces inside XML font tags, which Android 15/16 parsers rejected. Fixed in the latest releases.
+          </p>
+        </article>
+
+        <article class="card static">
+          <h3>Capture Crash Logs (Logcat)</h3>
+          <p>Connect your phone to a PC with USB Debugging enabled, run a command below, and share the file on <a class="inline-link" href="https://xdaforums.com/t/module-font-nastaliq-urdu-font.4645787/" target="_blank" rel="noopener noreferrer">XDA</a> or <a class="inline-link" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+          <div class="cmd-list">
+            <div class="cmd-row">
+              <div class="cmd-meta">
+                <span class="cmd-label">Save error logs</span>
+                <code class="cmd-code">adb logcat -d *:E &gt; logcat_errors.txt</code>
+              </div>
+              <button type="button" class="copy-btn" data-copy="adb logcat -d *:E > logcat_errors.txt">Copy</button>
+            </div>
+            <div class="cmd-row">
+              <div class="cmd-meta">
+                <span class="cmd-label">Filter AndroidRuntime crashes</span>
+                <code class="cmd-code">adb logcat -d | grep -i "AndroidRuntime" &gt; crash_dump.txt</code>
+              </div>
+              <button type="button" class="copy-btn" data-copy='adb logcat -d | grep -i "AndroidRuntime" > crash_dump.txt'>Copy</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="card static">
+        <h3>Emergency Recovery (Black Screen or Bootloop)</h3>
+
+        <div class="method-list" style="margin-top: 14px;">
+          <div class="method-box">
+            <h4>Method A: Safe Mode (Easiest)</h4>
+            <p>Power off, turn the phone back on, and hold Volume Down as soon as the boot animation starts. Magisk and KernelSU disable modules in Safe Mode. Reboot normally and remove the module.</p>
+          </div>
+          <div class="method-box">
+            <h4>Method C: KernelSU Early Boot</h4>
+            <p>On KernelSU, press Volume Down multiple times right after the device vibrates or shows the power-on logo to disable all modules.</p>
+          </div>
+        </div>
+
+        <h4 style="font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 6px;">Method B: Remove via TWRP, OrangeFox, or adb shell</h4>
+        <p style="margin-bottom: 4px;">Run the command for your installed module, then reboot to system:</p>
+
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <div class="cmd-meta">
+              <span class="cmd-label">Noori Kasheeda v5.2</span>
+              <code class="cmd-code">rm -rf /data/adb/modules/Nastaliq-Urdu_Kasheeda</code>
+            </div>
+            <button type="button" class="copy-btn" data-copy="rm -rf /data/adb/modules/Nastaliq-Urdu_Kasheeda">Copy</button>
+          </div>
+          <div class="cmd-row">
+            <div class="cmd-meta">
+              <span class="cmd-label">Noori Regular v5.2</span>
+              <code class="cmd-code">rm -rf /data/adb/modules/Nastaliq-Urdu_Regular</code>
+            </div>
+            <button type="button" class="copy-btn" data-copy="rm -rf /data/adb/modules/Nastaliq-Urdu_Regular">Copy</button>
+          </div>
+          <div class="cmd-row">
+            <div class="cmd-meta">
+              <span class="cmd-label">Noto Nastaliq Urdu v3.3</span>
+              <code class="cmd-code">rm -rf /data/adb/modules/NotoNastaliqUrdu</code>
+            </div>
+            <button type="button" class="copy-btn" data-copy="rm -rf /data/adb/modules/NotoNastaliqUrdu">Copy</button>
+          </div>
+          <div class="cmd-row">
+            <div class="cmd-meta">
+              <span class="cmd-label">Noto Alt (Naskh Swap) v3.3</span>
+              <code class="cmd-code">rm -rf /data/adb/modules/NotoNastaliqUrdu-alt</code>
+            </div>
+            <button type="button" class="copy-btn" data-copy="rm -rf /data/adb/modules/NotoNastaliqUrdu-alt">Copy</button>
+          </div>
+          <div class="cmd-row">
+            <div class="cmd-meta">
+              <span class="cmd-label">Mehr Nastaliq Urdu v3.3</span>
+              <code class="cmd-code">rm -rf /data/adb/modules/MehrNastaliq</code>
+            </div>
+            <button type="button" class="copy-btn" data-copy="rm -rf /data/adb/modules/MehrNastaliq">Copy</button>
+          </div>
+          <div class="cmd-row">
+            <div class="cmd-meta">
+              <span class="cmd-label">Mehr Alt (Naskh Swap) v3.3</span>
+              <code class="cmd-code">rm -rf /data/adb/modules/Mehr_Nastaliq-alt</code>
+            </div>
+            <button type="button" class="copy-btn" data-copy="rm -rf /data/adb/modules/Mehr_Nastaliq-alt">Copy</button>
+          </div>
+        </div>
+
+        <div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="top-btn" id="top-btn" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Hassan Kareem</p>
+      <div class="footer-links">
+        <a href="https://hassan-kareem.github.io/">Home</a>
+        <a href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://t.me/HassansTechInsights" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://xdaforums.com/t/module-font-nastaliq-urdu-font.4645787/" target="_blank" rel="noopener noreferrer">XDA Thread</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Floating back-to-top button */
+      var topBtn = document.getElementById('top-btn');
+      function onScroll() {
+        if (topBtn) topBtn.classList.toggle('is-visible', window.scrollY > 520);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+
+      /* Copy buttons */
+      var status = document.getElementById('copy-status');
+      var timer = null;
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.copy-btn'));
+
+      function show(msg, activeBtn) {
+        if (status) status.textContent = msg;
+        btns.forEach(function (b) {
+          b.classList.remove('is-copied');
+          b.textContent = 'Copy';
+        });
+        if (activeBtn) {
+          activeBtn.classList.add('is-copied');
+          activeBtn.textContent = 'Copied';
+        }
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (status) status.textContent = '';
+          if (activeBtn) {
+            activeBtn.classList.remove('is-copied');
+            activeBtn.textContent = 'Copy';
+          }
+        }, 2000);
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-copy');
+          if (!cmd) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).then(
+              function () { show('Copied command.', btn); },
+              function () { show('Copy manually from the box above.', null); }
+            );
+          } else {
+            show('Copy manually from the box above.', null);
+          }
+        });
+      });
+
+      /* Live GitHub stats refresh (fails quietly to verified static numbers) */
+      if (typeof fetch === 'function') {
+        fetch('https://api.github.com/repos/Hassan-kareem/Nastaliq-Urdu_font')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            var starsEl = document.getElementById('stat-stars');
+            if (d && typeof d.stargazers_count === 'number' && starsEl) {
+              starsEl.textContent = new Intl.NumberFormat(undefined).format(d.stargazers_count);
+            }
+          })
+          .catch(function () {});
+
+        fetch('https://api.github.com/repos/Hassan-kareem/Nastaliq-Urdu_font/releases?per_page=100')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (list) {
+            if (!Array.isArray(list)) return;
+            var total = 0;
+            list.forEach(function (rel) {
+              if (!Array.isArray(rel.assets)) return;
+              rel.assets.forEach(function (a) {
+                if (typeof a.download_count === 'number') total += a.download_count;
+              });
+            });
+            var dlEl = document.getElementById('stat-downloads');
+            if (total > 0 && dlEl) {
+              dlEl.textContent = new Intl.NumberFormat(undefined).format(total) + '+';
+            }
+          })
+          .catch(function () {});
+      }
+    })();
+  </script>
 </body>
 </html>
